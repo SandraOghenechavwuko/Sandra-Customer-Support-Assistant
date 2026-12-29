@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+    .container {
+        max-width: 550px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    h1 {
+        color: #1e3a8a;
+        text-align: center;
+    }
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+    }
+    #chat {
+        height: 300px;
+        overflow-y: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 20px 0;
+    }
+    .message {
+        margin: 12px 0;
+        padding: 10px;
+        border-radius: 8px;
+    }
+    .user {
+        background: #dbeafe;
+        text-align: right;
+    }
+    .assistant {
+        background: #f1f5f9;
+    }
+    .input-area {
+        display: flex;
+        gap: 8px;
+    }
+    input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        min-width: 0;
+    }
+    button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1d4ed8;
+    }
+    .note {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>AI Customer Support Assistant</h1>
+    <p class="subtitle">How can we help you today?</p>
+<div id="chat">
+    <div class="message assistant">
+        Hello! Welcome to our customer support desk.
+        You can ask me about orders, refunds, payments or account issues.
+    </div>
+</div>
+<div class="input-area">
+    <input
+        type="text"
+        id="userInput"
+        placeholder="Type your question..."
+    >
+    <button onclick="sendMessage()">Send</button>
+</div>
+<p class="note">
+    Demo version: This assistant uses predefined responses and does not connect to a live AI service.
+</p>
+</div>
+<script>
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const chat = document.getElementById("chat");
+        const question = input.value.trim();
+        if (!question) return;
+        const userMessage = document.createElement("div");
+        userMessage.className = "message user";
+        userMessage.textContent = question;
+        chat.appendChild(userMessage);
+        const text = question.toLowerCase();
+        let response;
+        if (text.includes("hello") || text.includes("hi")) {
+            response = "Hello! Thank you for contacting us. How may I assist you today?";
+        } else if (text.includes("order") || text.includes("delivery")) {
+            response = "I'd be happy to help with your order. Please provide your order reference so our support team can check its status.";
+        } else if (text.includes("refund") || text.includes("return")) {
+            response = "I'm sorry you're experiencing an issue. Please share your order reference and a brief explanation so our team can review your refund request.";
+        } else if (text.includes("payment") || text.includes("charged")) {
+            response = "For payment concerns, please provide the transaction reference. Never share your password or full card details.";
+        } else if (text.includes("account") || text.includes("login") || text.includes("password")) {
+            response = "I can help with account access. Please describe the issue. Never share your password or verification code.";
+        } else if (text.includes("thank")) {
+            response = "You're very welcome! We're happy to help.";
+        } else if (text.includes("complaint") || text.includes("problem")) {
+            response = "I'm sorry about the inconvenience. Please explain what happened so we can guide you towards a solution.";
+        } else {
+            response = "Thank you for reaching out. I don't have enough information to answer that yet. Please provide more details or contact a human support representative.";
+        }
+        const assistantMessage = document.createElement("div");
+        assistantMessage.className = "message assistant";
+        assistantMessage.textContent = response;
+        chat.appendChild(assistantMessage);
+        chat.scrollTop = chat.scrollHeight;
+        input.value = "";
+    }
+    document.getElementById("userInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+</body>
+</html>
